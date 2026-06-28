@@ -1,0 +1,233 @@
+/* Stil general cu temă mov și gradient animat */
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(125deg, #0a0414, #1a0b2e, #05020a, #2e1154);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    color: #e1e1e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Containerul de particule */
+.bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: #c084fc;
+    border-radius: 50%;
+    filter: blur(1px);
+    box-shadow: 0 0 12px #a855f7, 0 0 20px #6366f1;
+    animation: floatUp 10s infinite linear;
+    opacity: 0;
+}
+
+.star:nth-child(1) { left: 10%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: 0s; }
+.star:nth-child(2) { left: 25%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: 2s; }
+.star:nth-child(3) { left: 45%; width: 8px; height: 8px; animation-duration: 15s; animation-delay: 4s; filter: blur(2px); }
+.star:nth-child(4) { left: 60%; width: 4px; height: 4px; animation-duration: 9s; animation-delay: 1s; }
+.star:nth-child(5) { left: 75%; width: 7px; height: 7px; animation-duration: 14s; animation-delay: 6s; }
+.star:nth-child(6) { left: 90%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: 3s; }
+.star:nth-child(7) { left: 35%; width: 5px; height: 5px; animation-duration: 10s; animation-delay: 7s; }
+.star:nth-child(8) { left: 85%; width: 9px; height: 9px; animation-duration: 16s; animation-delay: 2s; filter: blur(2px); }
+
+@keyframes floatUp {
+    0% { transform: translateY(105vh) translateX(0) scale(0.6); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-5vh) translateX(50px) scale(1.2); opacity: 0; }
+}
+
+/* Header stânga */
+.header-left {
+    align-self: flex-start;
+    margin-bottom: 30px;
+    margin-left: 5%;
+}
+
+.header-left h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.purple-text {
+    color: #a855f7;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+}
+
+.white-text {
+    color: #ffffff;
+}
+
+.server-ip {
+    margin: 5px 0 0 0;
+    font-size: 0.95rem;
+    color: #9333ea;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.server-ip:hover {
+    color: #c084fc;
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+}
+
+.copy-hint {
+    font-size: 0.75rem;
+    color: #6b21a8;
+    margin-left: 5px;
+}
+
+/* Discord Sidebar */
+.discord-sidebar {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #5865F2;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    border-radius: 12px 0 0 12px;
+    box-shadow: -4px 0 20px rgba(88, 101, 242, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999;
+    font-weight: bold;
+    font-size: 0.8rem;
+    gap: 5px;
+}
+
+.discord-sidebar:hover {
+    padding-right: 20px;
+    background-color: #4752C4;
+    box-shadow: -4px 0 25px rgba(88, 101, 242, 0.7);
+}
+
+.discord-icon {
+    width: 30px;
+    height: 30px;
+    fill: #ffffff;
+}
+
+/* Container Tabel */
+.leaderboard-container {
+    background-color: rgba(23, 11, 41, 0.75);
+    border: 1px solid rgba(147, 51, 234, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    width: 90%;
+    max-width: 900px;
+    backdrop-filter: blur(12px);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(147, 51, 234, 0.1);
+}
+
+th {
+    background-color: rgba(15, 7, 28, 0.9);
+    color: #c084fc;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+tr:hover {
+    background-color: rgba(147, 51, 234, 0.08);
+}
+
+/* Culori pentru Podium */
+.rank-gold .rank-number { color: #fbbf24; font-weight: 900; text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+.rank-silver .rank-number { color: #94a3b8; font-weight: 900; text-shadow: 0 0 10px rgba(148, 163, 184, 0.5); }
+.rank-bronze .rank-number { color: #b45309; font-weight: 900; text-shadow: 0 0 10px rgba(180, 83, 9, 0.5); }
+
+.rank-number { color: #a8a8b3; font-weight: 600; }
+.player-name { font-weight: 700; color: #ffffff; letter-spacing: 0.5px; }
+.empty-player { color: rgba(225, 225, 230, 0.3); }
+.region { color: #a855f7; font-weight: bold; }
+
+/* Badge general format */
+.badge {
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Stil LT3 (Albastru) */
+.badge.lt-badge {
+    background: linear-gradient(135deg, #0082ff, #00c8ff);
+    box-shadow: 0 0 12px rgba(0, 196, 255, 0.5);
+}
+
+/* Stil HT5 (Roșu) */
+.badge.ht-badge {
+    background: linear-gradient(135deg, #ff0055, #ff5000);
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.5);
+}
+
+/* Iconița ta de cristal reparată complet */
+.crystal-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 206"><path fill="%23c084fc" d="M94,0 L188,48 L188,158 L94,206 L0,158 L0,48 Z"/><path fill="%23a855f7" d="M94,25 L163,60 L163,146 L94,181 L25,146 L25,60 Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Badge N/A */
+.badge-na {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(225, 225, 230, 0.4);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
